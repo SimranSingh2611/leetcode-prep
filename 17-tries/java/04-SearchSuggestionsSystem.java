@@ -15,36 +15,73 @@
 import java.util.*;
 
 class Solution {
-    private static class TrieNode {
-        TrieNode[] child = new TrieNode[26];
-        List<String> top = new ArrayList<>(3);
-    }
 
     public List<List<String>> suggestedProducts(String[] products, String searchWord) {
-        String[] sorted = products.clone();
-        Arrays.sort(sorted);
-        TrieNode root = new TrieNode();
-        for (String word : sorted) {
-            TrieNode node = root;
-            for (char c : word.toCharArray()) {
-                int i = c - 'a';
-                if (node.child[i] == null) {
-                    node.child[i] = new TrieNode();
-                }
-                node = node.child[i];
-                if (node.top.size() < 3) {
-                    node.top.add(word);
-                }
+
+        Arrays.sort(products);
+
+        Trie trie = new Trie();
+
+        for (String product : products)
+            trie.insert(product);
+
+        return trie.search(searchWord);
+    }
+
+    class Trie {
+
+        TrieNode root;
+
+        public Trie() {
+            root = new TrieNode();
+        }
+
+        public void insert(String word) {
+            TrieNode currNode = root;
+
+            for (int i = 0; i < word.length(); i++) {
+                char ch = word.charAt(i);
+                if (!currNode.children.containsKey(ch))
+                    currNode.children.put(ch, new TrieNode());
+
+                currNode = currNode.children.get(ch);
+
+                if (currNode.suggestions.size() < 3)
+                    currNode.suggestions.add(word);
+            }
+            currNode.isEnd = true;
+        }
+
+        public List<List<String>> search(String word) {
+
+            List<List<String>> out = new ArrayList<>();
+            TrieNode currNode = root;
+
+            for (int i = 0; i < word.length(); i++) {
+                char ch = word.charAt(i);
+
+                if (currNode != null)
+                    currNode = currNode.children.get(ch);
+
+                if (currNode == null)
+                    out.add(new ArrayList<>());
+                else
+                    out.add(currNode.suggestions);
+            }
+
+            return out;
+        }
+
+        class TrieNode {
+            Map<Character, TrieNode> children;
+            boolean isEnd;
+            List<String> suggestions;
+
+            TrieNode() {
+                children = new HashMap<>();
+                isEnd = false;
+                suggestions = new ArrayList<>();
             }
         }
-        List<List<String>> out = new ArrayList<>();
-        TrieNode node = root;
-        for (char c : searchWord.toCharArray()) {
-            if (node != null) {
-                node = node.child[c - 'a'];
-            }
-            out.add(node == null ? new ArrayList<>() : new ArrayList<>(node.top));
-        }
-        return out;
     }
 }

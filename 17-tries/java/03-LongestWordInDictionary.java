@@ -14,41 +14,65 @@
 import java.util.*;
 
 class Solution {
-    private static class TrieNode {
-        TrieNode[] child = new TrieNode[26];
-        boolean end;
+    public String longestWord(String[] words) {
+
+        Trie trie = new Trie();
+        for(String word : words)
+            trie.insert(word);
+
+        String out = "";
+        for(String word : words) {
+            if (trie.modifiedSearch(word)) {
+                if (word.length() > out.length())
+                    out = word;
+                if (word.length() == out.length())
+                    out = (word.compareTo(out) < 0 ? word : out);
+            }
+        }
+        return out;
     }
 
-    public String longestWord(String[] words) {
-        TrieNode root = new TrieNode();
-        for (String word : words) {
-            TrieNode node = root;
-            for (char c : word.toCharArray()) {
-                int i = c - 'a';
-                if (node.child[i] == null) {
-                    node.child[i] = new TrieNode();
-                }
-                node = node.child[i];
-            }
-            node.end = true;
+    class Trie {
+
+        TrieNode root;
+
+        public Trie() {
+            root = new TrieNode();
         }
-        String best = "";
-        for (String word : words) {
-            TrieNode node = root;
-            boolean valid = true;
-            for (char c : word.toCharArray()) {
-                node = node.child[c - 'a'];
-                if (!node.end) {
-                    valid = false;
-                    break;
-                }
+        
+        public void insert(String word) {
+            TrieNode currNode = root;
+            for(int i=0; i<word.length(); i++) {
+                char ch = word.charAt(i);
+                if (!currNode.children.containsKey(ch))
+                    currNode.children.put(ch, new TrieNode());
+                
+                currNode = currNode.children.get(ch);
             }
-            if (valid
-                    && (word.length() > best.length()
-                            || (word.length() == best.length() && word.compareTo(best) < 0))) {
-                best = word;
+            currNode.isEnd = true;
+        }
+        
+        public boolean modifiedSearch(String word) {
+            TrieNode currNode = root;
+            for(int i=0; i<word.length(); i++) {
+                char ch = word.charAt(i);
+                if (!currNode.children.containsKey(ch))
+                    return false;
+                if (!currNode.children.get(ch).isEnd)
+                    return false;
+                currNode = currNode.children.get(ch);
+            }
+            return currNode.isEnd;
+        }
+
+        class TrieNode {
+            Map<Character, TrieNode> children;
+            boolean isEnd;
+
+            TrieNode() {
+                children = new HashMap<>();
+                isEnd = false;
             }
         }
-        return best;
     }
 }

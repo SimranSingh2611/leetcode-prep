@@ -16,44 +16,56 @@
 import java.util.*;
 
 class Trie {
-    private static class TrieNode {
-        TrieNode[] child = new TrieNode[26];
-        boolean end;
+
+    TrieNode root;
+
+    public Trie() {
+        root = new TrieNode();
     }
-
-    private final TrieNode root = new TrieNode();
-
-    public Trie() {}
-
+    
     public void insert(String word) {
-        TrieNode node = root;
-        for (int i = 0; i < word.length(); i++) {
-            int c = word.charAt(i) - 'a';
-            if (node.child[c] == null) {
-                node.child[c] = new TrieNode();
-            }
-            node = node.child[c];
+        TrieNode currNode = root;
+        for(int i=0; i<word.length(); i++) {
+            char ch = word.charAt(i);
+            if (!currNode.children.containsKey(ch))
+                currNode.children.put(ch, new TrieNode());
+            
+            currNode = currNode.children.get(ch);
         }
-        node.end = true;
+        currNode.isEnd = true;
     }
-
+    
     public boolean search(String word) {
-        TrieNode node = walk(word);
-        return node != null && node.end;
-    }
-
-    public boolean startsWith(String prefix) {
-        return walk(prefix) != null;
-    }
-
-    private TrieNode walk(String s) {
-        TrieNode node = root;
-        for (int i = 0; i < s.length(); i++) {
-            node = node.child[s.charAt(i) - 'a'];
-            if (node == null) {
-                return null;
-            }
+        TrieNode currNode = root;
+        for(int i=0; i<word.length(); i++) {
+            char ch = word.charAt(i);
+            if (!currNode.children.containsKey(ch))
+                return false;
+            
+            currNode = currNode.children.get(ch);
         }
-        return node;
+        return currNode.isEnd;
+    }
+    
+    public boolean startsWith(String prefix) {
+        TrieNode currentNode = root;
+        for(int i=0; i<prefix.length(); i++) {
+            char ch = prefix.charAt(i);
+            if (!currentNode.children.containsKey(ch)) {
+                return false;
+            }
+            currentNode = currentNode.children.get(ch);
+        }
+        return true;
+    }
+
+    class TrieNode {
+        Map<Character, TrieNode> children;
+        boolean isEnd;
+
+        TrieNode() {
+            children = new HashMap<>();
+            isEnd = false;
+        }
     }
 }

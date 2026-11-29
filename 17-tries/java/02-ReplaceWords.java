@@ -16,39 +16,65 @@
 import java.util.*;
 
 class Solution {
-    private static class TrieNode {
-        TrieNode[] child = new TrieNode[26];
-        boolean end;
-    }
 
     public String replaceWords(List<String> dictionary, String sentence) {
-        TrieNode root = new TrieNode();
-        for (String word : dictionary) {
-            TrieNode node = root;
-            for (char c : word.toCharArray()) {
-                int i = c - 'a';
-                if (node.child[i] == null) {
-                    node.child[i] = new TrieNode();
-                }
-                node = node.child[i];
-            }
-            node.end = true;
-        }
+
+        Trie trie = new Trie();
+        for (String word : dictionary)
+            trie.insert(word);
+
         String[] words = sentence.split(" ");
-        for (int w = 0; w < words.length; w++) {
-            TrieNode node = root;
-            String word = words[w];
+        for (int i = 0; i < words.length; i++) {
+            words[i] = trie.search(words[i]);
+        }
+
+        return String.join(" ", words);
+    }
+
+    class Trie {
+
+        TrieNode root;
+
+        public Trie() {
+            root = new TrieNode();
+        }
+
+        public void insert(String word) {
+            TrieNode currNode = root;
             for (int i = 0; i < word.length(); i++) {
-                node = node.child[word.charAt(i) - 'a'];
-                if (node == null) {
-                    break;
-                }
-                if (node.end) {
-                    words[w] = word.substring(0, i + 1);
-                    break;
-                }
+                char ch = word.charAt(i);
+                if (!currNode.children.containsKey(ch))
+                    currNode.children.put(ch, new TrieNode());
+
+                currNode = currNode.children.get(ch);
+            }
+
+            currNode.isEnd = true;
+        }
+
+        public String search(String word) {
+            TrieNode currNode = root;
+            for (int i = 0; i < word.length(); i++) {
+                char ch = word.charAt(i);
+                if (!currNode.children.containsKey(ch))
+                    return word;
+
+                currNode = currNode.children.get(ch);
+
+                if (currNode.isEnd)
+                    return word.substring(0, i + 1);
+            }
+            return word;
+        }
+
+        class TrieNode {
+            Map<Character, TrieNode> children;
+            boolean isEnd;
+
+            TrieNode() {
+                children = new HashMap<>();
+                isEnd = false;
             }
         }
-        return String.join(" ", words);
     }
 }
