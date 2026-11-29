@@ -1,7 +1,7 @@
 # Local validation
 
-The Java suite covers **208 Java files: 16 in 06, 174 in 08–21 (including 4 standalone templates),
-and 18 alternate implementations in 09a**. The 09a variant shares 09's metadata
+The Java suite covers **203 Java files**, with 16 in 06, 169 in 08–21 (including 4 standalone templates),
+and 18 alternate implementations in 09a. The 09a variant shares 09's metadata
 and behavioral cases; the core roadmap's exercise and unique-problem counts stay the same.
 Folders 01–05 and 07 are not part of the compilation/sample suite; the static
 inventory still checks all 22 pattern sections for problem counts, recognition sections,
@@ -48,9 +48,11 @@ Requirements: Ruby 2.5+ for the static checker, and **JDK 11+** (`java` and
 
 ## What is checked
 
-- Steps 01–21 with 18 split into 18a/18b: 22 pattern sections, 241 unique LeetCode
-  problem slugs (250 entries, including 4 standalone templates, the intentional two-pointer/stack repeat of Trapping Rain Water, and four Intervals reviews from 05/16), and the intended per-folder counts. The old combined graph
-  directory contains navigation only and is excluded from exercise counts.
+- The 22 pattern sections in steps 01–21, with step 18 split into 18a/18b.
+  The checker verifies the per-folder counts and 236 unique LeetCode problem slugs
+  across 245 entries, including 4 standalone templates, the repeat of Trapping
+  Rain Water in two pointers and stacks, and four Intervals reviews from 05/16.
+  The old combined graph directory contains navigation only.
 - New README entries against the [catalog snapshot](./catalog.json): ID, title,
   URL, difficulty, source label, Premium/free status, Java filename, and case file.
 - Recognition sections, solution/complexity notes, and at least two follow-ups

@@ -1,10 +1,11 @@
-// Local checks for LeetCode 677.
+// Local checks for LeetCode 720.
 import java.util.*;
 class Case {
     public static int run() {
-        MapSum s=new MapSum(); s.insert("apple",3); Checks.eq(3,s.sum("ap"));
-        s.insert("app",2); Checks.eq(5,s.sum("ap")); s.insert("apple",2); Checks.eq(4,s.sum("ap"));
-        Checks.eq(0,s.sum("b")); s.insert("app",2); Checks.eq(4,s.sum("ap"));
+        Solution s=new Solution();
+        Checks.eq("world",s.longestWord(new String[]{"w","wo","wor","worl","world"}));
+        Checks.eq("apple",s.longestWord(new String[]{"a","banana","app","appl","ap","apply","apple"}));
+        Checks.eq("",s.longestWord(new String[]{"abc","ab"}));
         return Checks.count;
     }
 }

@@ -36,6 +36,8 @@ template_total = 0
     20
   elsif catalog_folder.start_with?('09-')
     18
+  elsif folder.start_with?('17-')
+    5
   elsif folder.match?(/\A18[ab]-/)
     14
   elsif folder.start_with?('21-')
@@ -112,15 +114,15 @@ template_total = 0
   end
   total += entries.length unless variant
 end
-errors << "Expected 250 exercise entries, found #{total}" unless total == 250
+errors << "Expected 245 exercise entries, found #{total}" unless total == 245
 errors << "Expected 4 standalone templates, found #{template_total}" unless template_total == 4
 templates = catalog.fetch('templates', [])
 expected_templates = [[1, 'Next Greater'], [2, 'Previous Greater'], [3, 'Next Smaller'], [4, 'Previous Smaller']]
 errors << 'Incorrect standalone template catalog/order' unless templates.map { |t| [t['order'], t['title']] } == expected_templates && templates.all? { |t| t['folder'] == '09-monotonic-stacks' }
-errors << "Expected 170 catalog entries, found #{new_total}" unless new_total == 170
-errors << 'Catalog must have exactly 170 entries / 168 unique IDs' unless catalog['problems'].length == 170 && catalog['problems'].map { |p| p['id'] }.uniq.length == 168
+errors << "Expected 165 catalog entries, found #{new_total}" unless new_total == 165
+errors << 'Catalog must have exactly 165 entries / 163 unique IDs' unless catalog['problems'].length == 165 && catalog['problems'].map { |p| p['id'] }.uniq.length == 163
 errors << 'Catalog folder/order mappings must be unique' unless catalog['problems'].map { |p| [p['folder'], p['order']] }.uniq.length == catalog['problems'].length
-errors << "Expected 241 unique problems, found #{seen.length}" unless seen.length == 241
+errors << "Expected 236 unique problems, found #{seen.length}" unless seen.length == 236
 links = 0
 Dir.glob(File.join(root,'**','*.md')).each do |file|
   text = File.read(file, encoding: 'UTF-8')
@@ -134,7 +136,7 @@ Dir.glob(File.join(root,'**','*.md')).each do |file|
   end
 end
 if errors.empty?
-  puts "PASS: 22 core pattern sections; 250 entries / 241 unique problems; 170 problem + 4 template catalog/Java/test mappings; 18 alternate implementations; #{links} local links."
+  puts "PASS: 22 core pattern sections; 245 entries / 236 unique problems; 165 problem + 4 template catalog/Java/test mappings; 18 alternate implementations; #{links} local links."
 else
   warn errors.join("\n")
   abort "#{errors.length} static validation error(s)"

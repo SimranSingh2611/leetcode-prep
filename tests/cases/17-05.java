@@ -1,12 +1,10 @@
-// Local checks for LeetCode 1268.
+// Local checks for LeetCode 211.
 import java.util.*;
 class Case {
     public static int run() {
-        Solution s=new Solution();
-        Checks.eq(Arrays.asList(Arrays.asList("mobile","moneypot","monitor"),Arrays.asList("mobile","moneypot","monitor"),
-        Arrays.asList("mouse","mousepad"),Arrays.asList("mouse","mousepad"),Arrays.asList("mouse","mousepad")),
-        s.suggestedProducts(new String[]{"mobile","mouse","moneypot","monitor","mousepad"},"mouse"));
-        Checks.eq(Arrays.asList(Collections.emptyList(),Collections.emptyList()),s.suggestedProducts(new String[]{"a"},"zz"));
+        WordDictionary s=new WordDictionary(); s.addWord("bad"); s.addWord("dad"); s.addWord("mad");
+        Checks.eq(false,s.search("pad")); Checks.eq(true,s.search("bad")); Checks.eq(true,s.search(".ad"));
+        Checks.eq(true,s.search("b..")); Checks.eq(false,s.search("..")); Checks.eq(false,s.search("...."));
         return Checks.count;
     }
 }

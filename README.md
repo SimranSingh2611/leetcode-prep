@@ -1,8 +1,9 @@
 # LeetCode Pattern Roadmap
 
 Start with the foundational exercises in numeric order, then revisit the harder hybrids.
-The core roadmap contains **22 pattern sections and 241 distinct problems (250 exercise entries, including 4 standalone templates)**: 76 in 01–07 (the original 70 plus six binary-search additions),
-plus 174 entries in 08–21. Step 18 is split into **18a BFS** and **18b DFS**, so steps 19
+The core roadmap contains **22 pattern sections and 236 distinct problems (245 exercise entries, including 4 standalone templates)**.
+There are 76 entries in 01–07 (the original 70 plus six binary-search additions) and 169 in 08–21.
+Step 18 is split into **18a BFS** and **18b DFS**, so steps 19
 and 20 keep their existing names. Step 21 collects the six Intervals questions, My Calendar I/II/III, and Meeting Rooms III.
 The old combined graph directory is a navigation page.
 
@@ -50,7 +51,7 @@ and `V`/`E` are graph vertex/edge counts.
 | 14 | [Backtracking](./14-backtracking/README.md) | 10 | 3 Easy / 5 Medium / 2 Hard |
 | 15 | [Heaps and Priority Queues](./15-heaps-and-priority-queues/README.md) | 10 | 3 Easy / 5 Medium / 2 Hard |
 | 16 | [Greedy and Intervals](./16-greedy-and-intervals/README.md) | 10 | 3 Easy / 5 Medium / 2 Hard |
-| 17 | [Tries](./17-tries/README.md) | 10 | 7 Medium / 3 Hard |
+| 17 | [Tries](./17-tries/README.md) | 5 | 5 Medium |
 | 18a | [Graphs: BFS](./18a-graphs-bfs/README.md) | 14 | 12 Medium / 2 Hard |
 | 18b | [Graphs: DFS](./18b-graphs-dfs/README.md) | 14 | 2 Easy / 11 Medium / 1 Hard |
 | 19 | [Topological Sort](./19-topological-sort/README.md) | 10 | 6 Medium / 4 Hard |
@@ -60,8 +61,9 @@ and `V`/`E` are graph vertex/edge counts.
 The earlier 3 Easy / 5 Medium / 2 Hard mix remains in 01–05 and 07. Binary search
 retains its original ten and adds the six missing screenshot problems. In 08–21, genuine
 pattern fit takes priority over that quota, as requested. Recursion has eight
-focused problems; binary trees has twenty; tries and topological sort start at Medium. BFS and DFS each
-have fourteen problems. Monotonic stacks has fourteen problems and four template
+focused problems and binary trees has twenty. Tries has five Medium problems, and
+topological sort starts at Medium. BFS and DFS each have fourteen problems.
+Monotonic stacks has fourteen problems and four template
 exercises. Intervals has the six questions from your screenshot, three
 supplemental calendar problems, and Meeting Rooms III, arranged Easy → Medium → Hard. The remaining new folders have ten problems each. Ordering within one difficulty band is a learning
 recommendation, not an official fine-grained LeetCode ranking.
@@ -79,7 +81,6 @@ recommendation, not an official fine-grained LeetCode ranking.
 - **15 heaps → 16 greedy and intervals:** learn dynamic candidate selection before
   offline interval-query hybrids. Greedy still requires a proof.
 - **17 tries:** combines string indexing with earlier recursive/backtracking work.
-  Binary tries and memoized segmentation are labelled extensions.
 - **18a BFS → 18b DFS → 19 topological sort and 20 union-find:** learn distance
   layers, then depth-first components and path-local state; next distinguish
   directed dependencies from undirected equivalence/connectivity.

@@ -1,11 +1,12 @@
-// Local checks for LeetCode 720.
+// Local checks for LeetCode 1268.
 import java.util.*;
 class Case {
     public static int run() {
         Solution s=new Solution();
-        Checks.eq("world",s.longestWord(new String[]{"w","wo","wor","worl","world"}));
-        Checks.eq("apple",s.longestWord(new String[]{"a","banana","app","appl","ap","apply","apple"}));
-        Checks.eq("",s.longestWord(new String[]{"abc","ab"}));
+        Checks.eq(Arrays.asList(Arrays.asList("mobile","moneypot","monitor"),Arrays.asList("mobile","moneypot","monitor"),
+        Arrays.asList("mouse","mousepad"),Arrays.asList("mouse","mousepad"),Arrays.asList("mouse","mousepad")),
+        s.suggestedProducts(new String[]{"mobile","mouse","moneypot","monitor","mousepad"},"mouse"));
+        Checks.eq(Arrays.asList(Collections.emptyList(),Collections.emptyList()),s.suggestedProducts(new String[]{"a"},"zz"));
         return Checks.count;
     }
 }

@@ -1274,18 +1274,6 @@
     {
       "folder": "17-tries",
       "order": 3,
-      "id": 677,
-      "title": "Map Sum Pairs",
-      "slug": "map-sum-pairs",
-      "url": "https://leetcode.com/problems/map-sum-pairs/",
-      "difficulty": "Medium",
-      "premium": false,
-      "source": "Supplemental",
-      "java": "03-MapSumPairs.java"
-    },
-    {
-      "folder": "17-tries",
-      "order": 4,
       "id": 720,
       "title": "Longest Word in Dictionary",
       "slug": "longest-word-in-dictionary",
@@ -1293,11 +1281,11 @@
       "difficulty": "Medium",
       "premium": false,
       "source": "Supplemental",
-      "java": "04-LongestWordInDictionary.java"
+      "java": "03-LongestWordInDictionary.java"
     },
     {
       "folder": "17-tries",
-      "order": 5,
+      "order": 4,
       "id": 1268,
       "title": "Search Suggestions System",
       "slug": "search-suggestions-system",
@@ -1305,11 +1293,11 @@
       "difficulty": "Medium",
       "premium": false,
       "source": "Supplemental",
-      "java": "05-SearchSuggestionsSystem.java"
+      "java": "04-SearchSuggestionsSystem.java"
     },
     {
       "folder": "17-tries",
-      "order": 6,
+      "order": 5,
       "id": 211,
       "title": "Design Add and Search Words Data Structure",
       "slug": "design-add-and-search-words-data-structure",
@@ -1317,55 +1305,7 @@
       "difficulty": "Medium",
       "premium": false,
       "source": "Blind 75 + NeetCode 150",
-      "java": "06-DesignAddAndSearchWordsDataStructure.java"
-    },
-    {
-      "folder": "17-tries",
-      "order": 7,
-      "id": 421,
-      "title": "Maximum XOR of Two Numbers in an Array",
-      "slug": "maximum-xor-of-two-numbers-in-an-array",
-      "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
-      "difficulty": "Medium",
-      "premium": false,
-      "source": "Supplemental",
-      "java": "07-MaximumXOROfTwoNumbersInAnArray.java"
-    },
-    {
-      "folder": "17-tries",
-      "order": 8,
-      "id": 212,
-      "title": "Word Search II",
-      "slug": "word-search-ii",
-      "url": "https://leetcode.com/problems/word-search-ii/",
-      "difficulty": "Hard",
-      "premium": false,
-      "source": "Blind 75 + NeetCode 150",
-      "java": "08-WordSearchII.java"
-    },
-    {
-      "folder": "17-tries",
-      "order": 9,
-      "id": 472,
-      "title": "Concatenated Words",
-      "slug": "concatenated-words",
-      "url": "https://leetcode.com/problems/concatenated-words/",
-      "difficulty": "Hard",
-      "premium": false,
-      "source": "Supplemental",
-      "java": "09-ConcatenatedWords.java"
-    },
-    {
-      "folder": "17-tries",
-      "order": 10,
-      "id": 745,
-      "title": "Prefix and Suffix Search",
-      "slug": "prefix-and-suffix-search",
-      "url": "https://leetcode.com/problems/prefix-and-suffix-search/",
-      "difficulty": "Hard",
-      "premium": false,
-      "source": "Supplemental",
-      "java": "10-PrefixAndSuffixSearch.java"
+      "java": "05-DesignAddAndSearchWordsDataStructure.java"
     },
     {
       "folder": "18a-graphs-bfs",
