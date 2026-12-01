@@ -15,20 +15,25 @@
 import java.util.*;
 
 class Solution {
-    private int best;
-
+    int max = Integer.MIN_VALUE;
     public int maxPathSum(TreeNode root) {
-        best = Integer.MIN_VALUE;
-        gain(root);
-        return best;
+        maxPathSumHelper(root);
+        return max;        
     }
-
-    private int gain(TreeNode node) {
-        if (node == null) {
+    
+    private int maxPathSumHelper(TreeNode root) {
+        // Base Condition
+        if (root == null)
             return 0;
-        }
-        int left = Math.max(0, gain(node.left)), right = Math.max(0, gain(node.right));
-        best = Math.max(best, node.val + left + right);
-        return node.val + Math.max(left, right);
+        
+        // Hypothesis
+        int maxPathSumFromLeftSubTree = maxPathSumHelper(root.left);
+        int maxPathSumFromRightSubTree = maxPathSumHelper(root.right);
+        
+        // Induction
+        int temp = Math.max((Math.max(maxPathSumFromLeftSubTree, maxPathSumFromRightSubTree) + root.val), root.val);
+        int ans = Math.max(temp, maxPathSumFromLeftSubTree + maxPathSumFromRightSubTree + root.val);
+        max = Math.max(max, ans);
+        return temp;
     }
 }

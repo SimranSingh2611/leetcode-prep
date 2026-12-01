@@ -16,19 +16,30 @@ import java.util.*;
 
 class Solution {
     public List<Integer> rightSideView(TreeNode root) {
-        List<Integer> out = new ArrayList<>();
-        visit(root, 0, out);
-        return out;
-    }
 
-    private void visit(TreeNode node, int depth, List<Integer> out) {
-        if (node == null) {
-            return;
+        List<Integer> out = new ArrayList<>();
+        if (root == null)
+            return out;
+        
+        Queue<TreeNode> q = new ArrayDeque<>();
+        q.add(root);
+
+        while(!q.isEmpty()) {
+            int size = q.size();
+            List<Integer> level = new ArrayList<>();
+            while(size > 0) {
+                TreeNode tn = q.remove();
+                level.add(tn.val);
+
+                if (tn.left != null)
+                    q.add(tn.left);
+                if (tn.right != null)
+                    q.add(tn.right);
+                
+                size--;
+            }
+            out.add(level.get(level.size() - 1));
         }
-        if (depth == out.size()) {
-            out.add(node.val);
-        }
-        visit(node.right, depth + 1, out);
-        visit(node.left, depth + 1, out);
+        return out;
     }
 }

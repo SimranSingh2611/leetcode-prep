@@ -13,20 +13,27 @@
 // NeetCode 150: https://neetcode.io/problems/binary-tree-diameter/question?list=neetcode150
 // O(n) time, O(h) recursion stack. Input preserved; state resets per call.
 class Solution {
-    private int diameter;
-
+    int max = Integer.MIN_VALUE;
     public int diameterOfBinaryTree(TreeNode root) {
-        diameter = 0;
-        height(root);
-        return diameter;
+        diameterOfBinaryTreeHelper(root);
+        return max - 1; // nodes=edges+1, i.e; edges=nodes-1
     }
-
-    private int height(TreeNode node) {
-        if (node == null) return 0;
-        int left = height(node.left);
-        int right = height(node.right);
-        // Child heights count nodes, so their sum counts edges through node.
-        diameter = Math.max(diameter, left + right);
-        return 1 + Math.max(left, right);
+    
+    private int diameterOfBinaryTreeHelper(TreeNode root) {
+        // Base Condition
+        if (root == null) {
+            return 0;
+        }
+        
+        int ldia = diameterOfBinaryTreeHelper(root.left);
+        int rdia = diameterOfBinaryTreeHelper(root.right);
+        // We have two choices here:
+        // 1. The path passes from the root node.
+        // 2. The path does not pass from the root node. 
+        int temp = Math.max(ldia, rdia) + 1; // Choice 1
+        max = Math.max(max, ldia + rdia + 1); // Choice 2
+        // Return temp bcoz the function ultimately needs to return the value to its upper parent
+        // in the tree
+        return temp;
     }
 }

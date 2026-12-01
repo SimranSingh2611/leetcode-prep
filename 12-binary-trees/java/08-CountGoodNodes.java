@@ -16,15 +16,24 @@ import java.util.*;
 
 class Solution {
     public int goodNodes(TreeNode root) {
-        return count(root, Integer.MIN_VALUE);
+        return dfs(root, root.val);
     }
 
-    private int count(TreeNode node, int max) {
-        if (node == null) {
+    private int dfs(TreeNode root, int maxSoFar) {
+        if (root == null)
             return 0;
+
+        int count = 0;
+        
+        if (root.val >= maxSoFar) {
+            count = 1;
         }
-        int good = node.val >= max ? 1 : 0;
-        max = Math.max(max, node.val);
-        return good + count(node.left, max) + count(node.right, max);
+
+        maxSoFar = Math.max(maxSoFar, root.val);
+
+        count += dfs(root.left, maxSoFar);
+        count += dfs(root.right, maxSoFar);
+
+        return count;
     }
 }

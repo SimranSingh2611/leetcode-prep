@@ -15,14 +15,36 @@ import java.util.*;
 
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        if (root == null || root == p || root == q) {
-            return root;
+        
+        
+        Stack<TreeNode> s = new Stack<>();
+        Map<TreeNode, TreeNode> nodeToParent = new HashMap<>();
+        
+        s.push(root);
+        nodeToParent.put(root, null);
+        
+        while(!s.isEmpty()) {
+            TreeNode node = s.pop();
+            if (node.left != null) {
+                s.push(node.left);
+                nodeToParent.put(node.left, node);
+            }
+            if (node.right != null) {
+                s.push(node.right);
+                nodeToParent.put(node.right, node);
+            }
         }
-        TreeNode left = lowestCommonAncestor(root.left, p, q),
-                right = lowestCommonAncestor(root.right, p, q);
-        if (left != null && right != null) {
-            return root;
+        
+        Set<TreeNode> ancestorsOfP = new HashSet<>();
+        while(p != null) {
+            ancestorsOfP.add(p);
+            p = nodeToParent.get(p);
         }
-        return left != null ? left : right;
+        
+        while(!ancestorsOfP.contains(q)) {
+            q = nodeToParent.get(q);
+        }
+        
+        return q;
     }
 }

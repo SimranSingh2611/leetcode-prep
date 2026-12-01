@@ -14,16 +14,17 @@
 // O(n) time, O(h) recursion stack. Input preserved.
 class Solution {
     public boolean isBalanced(TreeNode root) {
-        return heightOrUnbalanced(root) != -1;
+        if (root == null)
+            return true;
+
+        return Math.abs(height(root.left) - height(root.right)) <= 1 && isBalanced(root.left) && isBalanced(root.right);
     }
 
-    // Return height for a balanced subtree; -1 propagates any imbalance.
-    private int heightOrUnbalanced(TreeNode node) {
-        if (node == null) return 0;
-        int left = heightOrUnbalanced(node.left);
-        if (left == -1) return -1;
-        int right = heightOrUnbalanced(node.right);
-        if (right == -1 || Math.abs(left - right) > 1) return -1;
-        return 1 + Math.max(left, right);
+    private int height(TreeNode root) {
+        if (root == null)
+            return 0;
+        
+        return 1 + Math.max(height(root.left), height(root.right));
     }
 }
+

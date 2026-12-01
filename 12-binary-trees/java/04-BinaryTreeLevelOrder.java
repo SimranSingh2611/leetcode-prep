@@ -15,27 +15,33 @@ import java.util.*;
 
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
+        
         List<List<Integer>> out = new ArrayList<>();
-        if (root == null) {
+        if (root == null)
             return out;
-        }
-        Queue<TreeNode> q = new ArrayDeque<>();
+        
+        Queue<TreeNode> q = new LinkedList<>();
         q.add(root);
-        while (!q.isEmpty()) {
+
+        while(!q.isEmpty()) {
             int size = q.size();
             List<Integer> level = new ArrayList<>();
-            while (size-- > 0) {
-                TreeNode n = q.remove();
-                level.add(n.val);
-                if (n.left != null) {
-                    q.add(n.left);
-                }
-                if (n.right != null) {
-                    q.add(n.right);
-                }
+            while(size > 0) {
+                TreeNode node = q.remove();
+                level.add(node.val);
+
+                if (node.left != null)
+                    q.add(node.left);
+
+                if (node.right != null)
+                    q.add(node.right);
+                
+                size--;
             }
+
             out.add(level);
         }
+        
         return out;
     }
 }
