@@ -26,58 +26,42 @@ import java.util.TreeMap;
  * BOUNDS: lo=-1 (virtual true), hi=m (virtual false); return value at lo or "".
  */
 class TimeMap {
-    private static class Entry {
-        final int timestamp;
-        final String value;
 
-        Entry(int timestamp, String value) {
-            this.timestamp = timestamp;
-            this.value = value;
-        }
+    Map<String, List<String>> keyToValues;
+    Map<String, List<Integer>> keyToTimestamp;
+
+    public TimeMap() {
+        keyToValues = new HashMap<>();
+        keyToTimestamp = new HashMap<>();
     }
-
-    private final Map<String, List<Entry>> history = new HashMap<>();
-
+    
     public void set(String key, String value, int timestamp) {
-        history.computeIfAbsent(key, ignored -> new ArrayList<>())
-                .add(new Entry(timestamp, value));
+        keyToValues.putIfAbsent(key, new ArrayList<>());
+        keyToValues.get(key).add(value);
+        
+        keyToTimestamp.putIfAbsent(key, new ArrayList<>());
+        keyToTimestamp.get(key).add(timestamp);
     }
-
+    
     public String get(String key, int timestamp) {
-        List<Entry> entries = history.get(key);
-        if (entries == null) {
+        List<Integer> list = keyToTimestamp.get(key);
+        if (list == null) {
             return "";
         }
+        // maximization
+        int lo = -1;          // Virtual true endpoint.
+        int hi = list.size(); // Virtual false endpoint.
 
-        int lo = -1; // Virtual true endpoint: no qualifying write yet.
-        int hi = entries.size(); // Virtual false endpoint, never read.
         while (lo + 1 < hi) {
             int mid = lo + (hi - lo) / 2;
-            if (entries.get(mid).timestamp <= timestamp) {
-                lo = mid;
+
+            if (list.get(mid) <= timestamp) {
+                lo = mid; // Qualifies; look for a later qualifying write.
             } else {
-                hi = mid;
+                hi = mid; // Too late.
             }
         }
-        return lo == -1 ? "" : entries.get(lo).value;
-    }
-}
 
-// Separate data-structure follow-up, not a binary-search template implementation.
-// Out-of-order writes: O(log(m + 1)) set and get. Trade faster appends for flexible ordering.
-class OutOfOrderTimeMap {
-    private final Map<String, NavigableMap<Integer, String>> history = new HashMap<>();
-
-    public void set(String key, String value, int timestamp) {
-        history.computeIfAbsent(key, ignored -> new TreeMap<>()).put(timestamp, value);
-    }
-
-    public String get(String key, int timestamp) {
-        NavigableMap<Integer, String> values = history.get(key);
-        if (values == null) {
-            return "";
-        }
-        Map.Entry<Integer, String> entry = values.floorEntry(timestamp);
-        return entry == null ? "" : entry.getValue();
+        return lo == -1 ? "" : keyToValues.get(key).get(lo);
     }
 }

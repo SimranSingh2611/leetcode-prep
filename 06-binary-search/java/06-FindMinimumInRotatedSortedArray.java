@@ -20,15 +20,17 @@ class Solution {
     public int findMin(int[] nums) {
         int lo = -1;
         int hi = nums.length - 1; // A real, known-true endpoint.
-        int last = nums[nums.length - 1];
+
+        int lastElem = nums[nums.length-1];
+
         while (lo + 1 < hi) {
             int mid = lo + (hi - lo) / 2;
-            if (nums[mid] <= last) {
+            if (nums[mid] <= lastElem) {
                 hi = mid;
             } else {
                 lo = mid;
             }
         }
-        return nums[hi]; // The judge requests the value, not its index.
+        return nums[hi];
     }
 }

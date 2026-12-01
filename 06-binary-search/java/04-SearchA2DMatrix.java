@@ -18,23 +18,33 @@
  */
 // O(log(rows * cols + 1)) time, O(1) auxiliary space. No flattening allocation.
 class Solution {
+    // minimization
+    // answer in high
+    // low = lowest invalid value = -1, high = highest valid value = mn
     public boolean searchMatrix(int[][] matrix, int target) {
-        if (matrix.length == 0 || matrix[0].length == 0) {
+        int m = matrix.length;
+        int n = matrix[0].length;
+
+        if (m == 0 || n == 0) {
             return false;
         }
-        int cols = matrix[0].length;
-        long total = (long) matrix.length * cols;
-        long lo = -1;
-        long hi = total;
-        while (lo + 1 < hi) {
-            long mid = lo + (hi - lo) / 2;
-            int value = matrix[(int) (mid / cols)][(int) (mid % cols)];
-            if (value >= target) {
-                hi = mid;
+
+        int low = -1;
+        int high = m*n;
+
+        while (low + 1 < high) {
+            int mid = low + (high - low)/2;
+            int num = matrix[mid/n][mid%n];
+
+            if (num == target)
+                return true;
+            else if (num > target) {
+                high = mid;
             } else {
-                lo = mid;
+                low = mid;
             }
         }
-        return hi < total && matrix[(int) (hi / cols)][(int) (hi % cols)] == target;
+
+        return false;
     }
 }
