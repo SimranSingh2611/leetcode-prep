@@ -14,27 +14,25 @@ import java.util.Map;
 
 class Solution {
     public int findMaxLength(int[] nums) {
-        for (int i = 0; i < nums.length; i++) {
-            if (nums[i] == 0) {
+        for(int i=0; i<nums.length; i++)
+            if (nums[i] == 0)
                 nums[i] = -1;
-            }
-        }
-
+        
         return maxSubArrayLen(nums, 0);
     }
 
-    public int maxSubArrayLen(int[] nums, int k) {
-        Map<Long, Integer> firstIndexMap = new HashMap<>();
-        firstIndexMap.put(0L, -1);
+    private int maxSubArrayLen(int[] nums, int k) {
+        Map<Integer, Integer> firstIndexMap = new HashMap<>();
+        firstIndexMap.put(0, -1);
 
-        long prefixSum = 0;
+        int prefixSum = 0;
         int longest = 0;
 
         for (int i = 0; i < nums.length; i++) {
             prefixSum += nums[i];
-
-            Integer earlierIndex = firstIndexMap.get(prefixSum - k);
-            if (earlierIndex != null) {
+            
+            if (firstIndexMap.containsKey(prefixSum - k)) {
+                int earlierIndex = firstIndexMap.get(prefixSum - k);
                 longest = Math.max(longest, i - earlierIndex);
             }
 
