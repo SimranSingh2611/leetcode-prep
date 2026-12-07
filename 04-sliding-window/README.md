@@ -21,9 +21,16 @@ Keywords are clues, not guarantees. Prove the structural condition before choosi
 
 [All-pattern recognition guide](../PATTERN_RECOGNITION.md) · [Full roadmap](../README.md)
 
-**Difficulty mix:** 3 Easy / 5 Medium / 2 Hard
+**Difficulty mix:** 3 Easy / 11 Medium / 2 Hard
 
 **Java implementations:** [Open the solution index](./java/README.md)
+
+The source-based practice set draws from both study sheets. [NeetCode 250](https://neetcode.io/practice/practice/neetcode250) · [Striver's 180 pattern sheet](https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns?open=2227%2C2228%2C2229)
+
+Two exercises in that set have Java solutions in other chapters.
+
+- LC 121 tracks the best buy price as the sell day advances. [Best Time to Buy and Sell Stock](../07-kadanes-algorithm/java/01-BestTimeToBuyAndSellStock.java)
+- LC 930 can count exact sums by subtracting two at-most window counts. The existing Java solution uses prefix sums. [Binary Subarrays With Sum](../02a-prefix-sum-with-hashmap/java/03-BinarySubarraysWithSum.java)
 
 ## 1. [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) — Easy
 
@@ -53,7 +60,7 @@ because every candidate has the same length.
 
 ## 2. [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) — Easy
 
-**Source:** Supplemental
+**Source:** NeetCode 250 · [Practice problem](https://neetcode.io/problems/contains-duplicate-ii/question?list=neetcode250)
 
 **Talking points:**
 
@@ -132,7 +139,35 @@ after adjustment contains unique characters.
 - Return the substring itself, with a deterministic tie-breaking rule.
 - Find the longest substring in which every character appears at most twice.
 
-## 5. [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) — Medium
+## 5. [Longest Substring with At Most K Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/) — Medium
+
+**Source:** Striver 180 · **Practice role** Variable-size frequency window · **Access:** LeetCode Premium
+
+**Recognize it** when validity depends on how many different characters are present. This uses the same rule as Fruit Into Baskets with a configurable limit.
+
+**Talking points**
+
+- The keys of the frequency map represent the distinct characters in the window.
+- Remove a key when its frequency reaches zero so the map size stays accurate during shrinking.
+
+**Solution**
+
+Increment the count for each entering character. While the map has more than `k` keys, decrement the count of the character at `left`, remove its key if the count reaches zero, and advance `left`. Record the longest valid length after shrinking.
+
+**Complexity**
+
+**Time complexity** is `O(n)` expected for a string of length `n`. **Space complexity** is `O(min(n, k + 1))` for the map, including a newly added character before shrinking.
+
+**Java** [05-LongestSubstringWithAtMostKDistinctCharacters.java](./java/05-LongestSubstringWithAtMostKDistinctCharacters.java)
+
+TakeUForward's starter calls the method `kDistinctChar`. [TakeUForward problem statement](https://takeuforward.org/practice/dsa/longest-substring-with-at-most-k-distinct-characters)
+
+**Potential interviewer follow-ups**
+
+- How would you return the earliest longest substring when several tie?
+- How would you count substrings with exactly `k` distinct characters?
+
+## 6. [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) — Medium
 
 **NeetCode 150:** [Practice problem](https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150)
 
@@ -162,7 +197,7 @@ for finding the maximum length.
 - Why is it safe not to decrease `maxFrequency` when the left edge moves?
 - Return the replacement character and the actual window.
 
-## 6. [Permutation in String](https://leetcode.com/problems/permutation-in-string/) — Medium
+## 7. [Permutation in String](https://leetcode.com/problems/permutation-in-string/) — Medium
 
 **NeetCode 150:** [Practice problem](https://neetcode.io/problems/permutation-string/question?list=neetcode150)
 
@@ -190,9 +225,9 @@ positions currently have equal counts, making each comparison constant time.
 - Return every starting index of an anagram rather than a boolean.
 - Support a large Unicode alphabet without comparing whole maps each time.
 
-## 7. [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) — Medium
+## 8. [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) — Medium
 
-**Source:** Supplemental
+**Source:** NeetCode 250 · [Practice problem](https://neetcode.io/problems/minimum-size-subarray-sum/question?list=neetcode250)
 
 **Talking points:**
 
@@ -216,7 +251,7 @@ valid length before each removal.
 - Why does this window fail if negative numbers are permitted?
 - Solve the positive-number version with prefix sums and binary search.
 
-## 8. [Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/) — Medium
+## 9. [Fruit Into Baskets](https://leetcode.com/problems/fruit-into-baskets/) — Medium
 
 **Source:** Supplemental
 
@@ -241,7 +276,137 @@ Update the best length for each valid window.
 - Generalize the implementation to at most `k` distinct values.
 - How would you compute the number of subarrays with exactly two distinct values?
 
-## 9. [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) — Hard
+## 10. [Maximum Points You Can Obtain from Cards](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/) — Medium
+
+**Source:** Striver 180 · **Practice role** Fixed-size complement window · **Access:** Free problem
+
+**Recognize it** when taking exactly `k` items from either end leaves one contiguous block of known length.
+
+**Talking points**
+
+- The cards left behind always form a block of length `n - k`. Every block of that length corresponds to a valid choice from the ends.
+- The total score is fixed, so the best choice leaves the block with the smallest sum.
+
+**Solution**
+
+Sum all the cards, then slide a window of length `n - k` across the array. Add the entering card and subtract the leaving one on each step. Subtract the minimum window sum from the total. When `k` equals `n`, taking all the cards gives the total directly.
+
+**Complexity**
+
+**Time complexity** is `O(n)` for `n` cards. **Space complexity** is `O(1)` auxiliary space.
+
+**Java** [10-MaximumPointsYouCanObtainFromCards.java](./java/10-MaximumPointsYouCanObtainFromCards.java)
+
+**Potential interviewer follow-ups**
+
+- How would you compare the `k + 1` ways to split the draws between the ends in `O(k)` time?
+- How would you return the number of cards taken from each end along with the score?
+
+## 11. [Find K Closest Elements](https://leetcode.com/problems/find-k-closest-elements/) — Medium
+
+**Source:** NeetCode 250 · **Practice role** Sorted endpoint trimming · **Access:** Free problem
+
+**Recognize it** when the input is sorted and the best `k` values can be returned as a contiguous block.
+
+**Talking points**
+
+- A value between the two endpoints is at most as far from `x` as the farther endpoint.
+- Discard the right endpoint on a tie to favor smaller values. The surviving block stays sorted.
+
+**Solution**
+
+Start with the full range. While it contains more than `k` elements, compare the two endpoint distances and remove the farther one. Cast to `long` before subtracting to keep the comparison safe for any `int` values. Copy the remaining `k` elements into the result.
+
+**Complexity**
+
+**Time complexity** is `O(n - k)` for trimming and `O(k)` to return the elements, or `O(n)` overall. **Space complexity** is `O(1)` auxiliary space plus `O(k)` for the result.
+
+**Java** [11-FindKClosestElements.java](./java/11-FindKClosestElements.java) · [NeetCode 250 practice](https://neetcode.io/problems/find-k-closest-elements/question?list=neetcode250)
+
+**Potential interviewer follow-ups**
+
+- How would you binary-search the left edge of the length-`k` result window?
+- Which approach would you use if the input were unsorted?
+
+## 12. [Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/) — Medium
+
+**Source:** Striver 180 · **Practice role** Variable-size window with a flip budget · **Access:** Free problem
+
+**Recognize it** when the question asks for the longest contiguous range with at most `k` elements that need changing.
+
+**Talking points**
+
+- The number of zeros in a window is exactly the number of flips it needs.
+- After adding the right endpoint, move the left endpoint until the window fits the budget.
+
+**Solution**
+
+Expand the window and count zeros. Whenever the count exceeds `k`, advance `left` and decrement the count for each zero that leaves. The remaining window is the longest valid one ending at `right`. Update the maximum length at each step.
+
+**Complexity**
+
+**Time complexity** is `O(n)` for `n` elements since both endpoints move forward at most `n` times. **Space complexity** is `O(1)` auxiliary space.
+
+**Java** [12-MaxConsecutiveOnesIII.java](./java/12-MaxConsecutiveOnesIII.java)
+
+**Potential interviewer follow-ups**
+
+- How would you return the best range and the positions to flip?
+- What window state would you track if each zero had its own nonnegative flip cost?
+
+## 13. [Number of Substrings Containing All Three Characters](https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/) — Medium
+
+**Source:** Striver 180 · **Practice role** Counting windows with required coverage · **Access:** Free problem
+
+**Recognize it** when every valid substring remains valid if you extend it to the left.
+
+**Talking points**
+
+- For each right endpoint, shrink until the window first lacks one of `a`, `b`, or `c`.
+- Every earlier start still includes all three characters, so add `left` to the count.
+
+**Solution**
+
+Keep three character counts. After adding the right character, remove left characters while all three counts are positive. At that point `left` is the first invalid start for this right endpoint. Starts in `[0, left)` are all valid, including starts that were already valid at previous right endpoints.
+
+**Complexity**
+
+**Time complexity** is `O(n)` for a string of length `n`. **Space complexity** is `O(1)` for three counters.
+
+**Java** [13-NumberOfSubstringsContainingAllThreeCharacters.java](./java/13-NumberOfSubstringsContainingAllThreeCharacters.java)
+
+**Potential interviewer follow-ups**
+
+- How would you compute the number of valid starts from the three last-seen indices?
+- How would you handle a requirement such as two `a`s, one `b`, and one `c`?
+
+## 14. [Count Number of Nice Subarrays](https://leetcode.com/problems/count-number-of-nice-subarrays/) — Medium
+
+**Source:** Striver 180 · **Practice role** Exact counts from at-most windows · **Access:** Free problem
+
+**Recognize it** when the question asks for exactly `k` events and a window with at most `k` events can be maintained by moving its left boundary forward.
+
+**Talking points**
+
+- Subtract the count for at most `k - 1` odd values from the count for at most `k`.
+- For each right endpoint, add `right - left + 1` once the window is within the odd-number budget.
+
+**Solution**
+
+In each at-most pass, expand right and count odd numbers. Shrink until the odd count is within the budget. Each start from `left` to `right` then gives a valid subarray ending at `right`. Subtract the two totals to keep the subarrays with exactly `k` odd values.
+
+**Complexity**
+
+**Time complexity** is `O(n)` across the two passes over `n` elements. **Space complexity** is `O(1)` auxiliary space.
+
+**Java** [14-CountNumberOfNiceSubarrays.java](./java/14-CountNumberOfNiceSubarrays.java)
+
+**Potential interviewer follow-ups**
+
+- How would you count the same subarrays using a map of prefix odd counts?
+- How would you find the longest subarray with exactly `k` odd numbers?
+
+## 15. [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) — Hard
 
 **NeetCode 150:** [Practice problem](https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150)
 
@@ -272,7 +437,7 @@ returned substring storage; a generalized map uses `O(A)` counters.
 - Return all minimum windows if several have the same length.
 - Adapt the requirement from a multiset of characters to a sequence that must appear in order.
 
-## 10. [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) — Hard
+## 16. [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) — Hard
 
 **NeetCode 150:** [Practice problem](https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150)
 

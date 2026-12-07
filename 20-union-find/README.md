@@ -270,7 +270,7 @@ base length `B`.
 **Potential interviewer follow-ups:**
 
 - What if elevations are arbitrary or duplicated? Sort cells by elevation and activate in nondecreasing order; process equal-height cells consistently.
-- What is the shortest-path alternative? Dijkstra can minimize the maximum elevation along a path; binary search plus a reachability check also exploits threshold monotonicity.
+- What is the shortest-path alternative? Dijkstra can minimize the maximum elevation along a path. Binary search plus a reachability check also uses threshold monotonicity. [Dijkstra Java solution](../22-graphs-dijkstra/java/03-SwimInRisingWater.java)
 
 ## 10. [Remove Max Number of Edges to Keep Graph Fully Traversable](https://leetcode.com/problems/remove-max-number-of-edges-to-keep-graph-fully-traversable/) — Hard
 

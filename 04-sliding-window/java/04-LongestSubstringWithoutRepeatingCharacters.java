@@ -17,18 +17,26 @@ import java.util.Arrays;
 // O(n) time and O(1) space for the problem's ASCII character set.
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int[] lastIndex = new int[128];
-        Arrays.fill(lastIndex, -1);
+        if (s == null || s.length() == 0)
+            return 0;
 
-        int left = 0;
-        int longest = 0;
-        for (int right = 0; right < s.length(); right++) {
-            char character = s.charAt(right);
-            left = Math.max(left, lastIndex[character] + 1);
-            lastIndex[character] = right;
-            longest = Math.max(longest, right - left + 1);
+        Set<Character> hs = new HashSet<>();
+        int left = 0, right = 0;
+        int maxLength = Integer.MIN_VALUE;
+        while(right < s.length()) {
+            char rightChar = s.charAt(right);
+
+            if (!hs.contains(rightChar)) {
+                hs.add(rightChar);
+                right++;
+                maxLength = Math.max(maxLength, hs.size());
+            } else {
+                char leftChar = s.charAt(left);
+                hs.remove(leftChar);
+                left++;
+            }
         }
-        return longest;
+        return maxLength;
     }
 }
 
